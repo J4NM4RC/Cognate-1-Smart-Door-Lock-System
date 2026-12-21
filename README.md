@@ -1,6 +1,6 @@
 # Smart Lock Pro
 
-An ESP32 smart door lock you can control with a **keypad PIN**, an **RFID card**, or a **web dashboard** on your phone or laptop. A servo opens and closes the door, while a relay controls the solenoid that secures it. The project also includes an OLED for local feedback, activity logs, automatic locking, and SMS alerts after repeated failed attempts.
+An ESP32-based smart door lock system featuring keypad PIN and RFID authentication, a web dashboard for remote access, servo-operated door movement, and relay-controlled solenoid locking. It also provides OLED feedback, activity monitoring, automatic locking, and SMS alerts for repeated failed attempts.
 
 > RFID and Keypad-Based Door Lock System with OLED Display and Relay Control with IoT · Group 4
 
@@ -18,20 +18,27 @@ An ESP32 smart door lock you can control with a **keypad PIN**, an **RFID card**
 - **Time sync** over NTP, set to Philippines time (UTC+8).
 - **Activity log:** the 5 most recent events are kept in memory, so they are lost when the board restarts.
 
-## Hardware
+## Hardware Components
 
 | Part | Notes |
 |---|---|
-| ESP32 LoRa board | SX1276 ESP32 LoRa 868–915 MHz board with 0.96-inch blue OLED, Bluetooth and Wi-Fi. The project uses the ESP32 and OLED; LoRa is not currently used. |
-| RC522 RFID reader | **3.3 V only** |
-| 4x3 matrix keypad | 7 pins |
-| SSD1306 OLED, 128x64, I2C | Address `0x3C` |
-| Servo motor (SG90 / MG90S or similar) | Opens and closes the door; it does not operate the solenoid. Signal on GPIO 14. |
-| Buzzer | Active buzzer is simplest |
-| Relay module | Controls power to the solenoid lock; IN on GPIO 13. Check the relay module and solenoid voltage/current ratings. |
-| LED (optional) | Wi-Fi status. Most boards already have one on GPIO 2 |
-| External 5 V supply | **Recommended for the servo** (see warning below) |
-| Jumper wires, breadboard | |
+| **ESP32 Development Board** | Main microcontroller for processing inputs and controlling the connected components. |
+| **RC522 RFID Reader** | 3.3 V only. Reads RFID cards and tags for authentication. |
+| **4x3 Matrix Keypad** | 7 pins. Used for PIN entry. |
+| **SSD1306 OLED Display (128×64, I2C)** | Separate display module with I2C address `0x3C`. Provides local system feedback. |
+| **Servo Motor (SG90 / MG90S or similar)** | Opens and closes the door. Signal connected to GPIO 14. |
+| **Buzzer** | Active buzzer for audible alerts and feedback. |
+| **Relay Module** | Controls the solenoid lock. IN connected to GPIO 13. |
+| **LED (Optional)** | Used for Wi-Fi or system status indication. |
+| **External 5 V Supply** | Recommended for powering the servo motor. |
+| **Jumper Wires and Breadboard** | Used for component connections and prototyping. |
+
+### Important Wiring Notes
+
+- Connect all component grounds together (common GND).
+- Power the RC522 using 3.3 V only. Never connect it directly to 5 V.
+- Use an appropriate external power supply for the servo motor.
+- Verify the relay's active HIGH/LOW behavior before connecting the solenoid.
 
 ## Wiring
 
@@ -164,7 +171,7 @@ lib_deps =
 │   ├── styles.css
 │   ├── script.js
 │   └── background.webp
-├── tools/esp32simulator_corrected.py # run the dashboard simulator without hardware
+├── tools/esp32simulator.py # run the dashboard simulator without hardware
 ├── platformio.ini
 └── README.md
 ```
@@ -251,15 +258,17 @@ The terminal shows a numbered control menu for simulating keypad input, RFID tap
 
 **Important:** this Python program is a dashboard/API simulator only. It does not access ESP32 GPIO pins and cannot move a real servo or switch a real relay. Use the ESP32 firmware for physical hardware control.
 
-## Security notes
+## Security Notes and Limitations
 
-This is a hobby/learning project. Before relying on it for a real door:
+This project was developed as a Cognate 1 final school project and is intended primarily for educational and demonstration purposes. The following security considerations and limitations should be noted:
 
-- The dashboard is served over plain **HTTP** on your local network, so anyone on that network could observe traffic. Keep the access point password strong.
-- SMS requests use HTTPS but skip certificate validation (`client.setInsecure()`).
-- Change every default in `secrets.h`, and never publish it.
-- Keep a physical key or other safe manual-release method as a backup in case of power or Wi-Fi failure.
-- The project description does not specify a door-closed sensor. For a real installation, consider adding a reed switch/door-position sensor and ensure the solenoid only engages when the door is fully closed. This sensor is a recommended safety improvement, not a feature documented as implemented here.
+- **HTTP communication:** The web dashboard uses plain HTTP over the local network. Data transmitted through the dashboard is not encrypted.
+- **SMS security:** SMS requests use HTTPS, but certificate validation is disabled through `client.setInsecure()`. This should be addressed before deployment in a real-world environment.
+- **Credential protection:** Default credentials and settings should be changed before testing or demonstration. Never upload `secrets.h` or expose private credentials in a public repository.
+- **Manual access:** A physical key or alternative manual-release mechanism is recommended in case of power failure, network interruption, or system malfunction.
+- **Door-position detection:** The current system does not include a door-closed sensor. A reed switch or similar door-position sensor is recommended for future improvements to ensure that the solenoid only engages when the door is fully closed.
+
+These limitations are acknowledged as areas for future improvement and should be considered before adapting the prototype for actual residential or commercial security use.
 
 ## Troubleshooting
 
