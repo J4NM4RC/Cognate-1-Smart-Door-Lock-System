@@ -2,7 +2,7 @@
 
 An ESP32 smart door lock you can control with a **keypad PIN**, an **RFID card**, or a **web dashboard** on your phone or laptop. A servo opens and closes the door, while a relay controls the solenoid that secures it. The project also includes an OLED for local feedback, activity logs, automatic locking, and SMS alerts after repeated failed attempts.
 
-> RFID & Keypad Door Lock · Group 4
+> RFID and Keypad-Based Door Lock System with OLED Display and Relay Control with IoT · Group 4
 
 ## Features
 
