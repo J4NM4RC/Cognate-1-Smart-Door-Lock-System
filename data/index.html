@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050716">
+<title>Smart Lock Pro</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-lock" viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></symbol>
+  <symbol id="i-unlock" viewBox="0 0 24 24"><path d="M12 17c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm6-9h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6h1.9c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2z"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><path d="M3 17v2h6v-2H3zM3 5v2h10V5H3zm10 16v-2h8v-2h-8v-2h-2v6h2zM7 9v2H3v2h4v2h2V9H7zm14 4v-2H11v2h10zm-6-4h2V7h4V5h-4V3h-2v6z"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zM7 7v2h14V7H7z"/></symbol>
+  <symbol id="i-logout" viewBox="0 0 24 24"><path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6z"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></symbol>
+  <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M12 7c2.76 0 5 2.24 5 5 0 .65-.13 1.26-.36 1.83l2.92 2.92c1.51-1.26 2.7-2.89 3.43-4.75-1.73-4.39-6-7.5-11-7.5-1.4 0-2.74.25-3.98.7l2.16 2.16C10.74 7.13 11.35 7 12 7zM2 4.27l2.28 2.28.46.46C3.08 8.3 1.78 10.02 1 12c1.73 4.39 6 7.5 11 7.5 1.55 0 3.03-.3 4.38-.84l.42.42L19.73 22 21 20.73 3.27 3 2 4.27zM7.53 9.8l1.55 1.55c-.05.21-.08.43-.08.65 0 1.66 1.34 3 3 3 .22 0 .44-.03.65-.08l1.55 1.55c-.67.33-1.41.53-2.2.53-2.76 0-5-2.24-5-5 0-.79.2-1.53.53-2.2zm4.31-.78l3.15 3.15.02-.16c0-1.66-1.34-3-3-3l-.17.01z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2"/><circle cx="12" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="6" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="18" cy="12" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="12" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><path d="M12.65 10C11.83 7.67 9.61 6 7 6c-3.31 0-6 2.69-6 6s2.69 6 6 6c2.61 0 4.83-1.67 5.65-4H17v4h4v-4h2v-4h-10.35zM7 14c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><path d="M20 4H4c-1.11 0-2 .89-2 2v12c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4V6h16v12zM6 10h2v2H6zm0 4h8v2H6zm10 0h2v2h-2zm-6-4h8v2h-8z"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></symbol>
+</svg>
+
+<!-- ============ LOGIN ============ -->
+<main id="login-container" class="login">
+  <form class="card login-card" id="login-form" novalidate>
+    <div class="brand-mark"><svg class="i"><use href="#i-lock"/></svg></div>
+    <h1>Smart Lock</h1>
+    <p class="muted">Sign in to manage your door</p>
+
+    <div class="fields">
+      <div class="field">
+        <label for="username-in">Username</label>
+        <input type="text" id="username-in" autocomplete="username" autocapitalize="none" spellcheck="false" required aria-describedby="err-username">
+        <em class="field-error" id="err-username"></em>
+      </div>
+      <div class="field">
+        <label for="password-in">Password</label>
+        <div class="pw">
+          <input type="password" id="password-in" autocomplete="current-password" required aria-describedby="err-password">
+          <button type="button" class="pw-toggle" aria-label="Show password" aria-pressed="false"><svg class="i"><use href="#i-eye"/></svg></button>
+        </div>
+        <em class="field-error" id="err-password"></em>
+      </div>
+    </div>
+
+    <p id="login-msg" class="form-error hidden" role="alert"></p>
+    <button type="submit" class="btn primary cta" id="login-btn">Sign in</button>
+  </form>
+</main>
+
+<!-- ============ APP ============ -->
+<div id="dashboard-container" class="app hidden">
+  <header class="topbar">
+    <div class="topbar-in">
+      <a class="brand" href="#home" aria-label="Smart Lock home">
+        <span class="brand-mark sm"><svg class="i"><use href="#i-lock"/></svg></span>
+        <strong>Smart Lock</strong>
+      </a>
+      <nav class="topnav" id="topnav" aria-label="Main">
+        <a href="#home" data-view="home">Home</a>
+        <a href="#settings" data-view="settings">Settings</a>
+        <a href="#logs" data-view="logs">Logs</a>
+        <button type="button" class="topnav-out" id="nav-logout">Logout</button>
+      </nav>
+      <button class="icon-btn" id="menu-btn" aria-label="Open menu" aria-haspopup="dialog" aria-expanded="false" aria-controls="menu-overlay"><svg class="i"><use href="#i-menu"/></svg></button>
+    </div>
+  </header>
+
+  <div class="content">
+    <a id="crumbs" class="back hidden" href="#home"><svg class="i"><use href="#i-chev"/></svg>Home</a>
+
+    <section id="view-home" class="view active">
+      <div class="card hero" id="hero" data-state="locked">
+        <div class="hero-status" aria-live="polite">
+          <div class="ring">
+            <svg id="svg-locked" class="i"><use href="#i-lock"/></svg>
+            <svg id="svg-unlocked" class="i hidden"><use href="#i-unlock"/></svg>
+          </div>
+          <div>
+            <h2 id="status-text">LOCKED</h2>
+            <p id="status-sub" class="muted">Checking...</p>
+          </div>
+        </div>
+        <button id="action-btn" class="btn go cta" onclick="toggleDoor()">Unlock door</button>
+      </div>
+
+      <div class="card activity">
+        <div class="card-head">
+          <h3>Recent activity</h3>
+          <a class="link-more" href="#logs">View all</a>
+        </div>
+        <div class="log-head" aria-hidden="true"><span>Date</span><span>Time</span><span>Event</span></div>
+        <ul id="recent-list" class="log-list recent"><li class="empty"><span>Loading...</span></li></ul>
+      </div>
+    </section>
+
+    <section id="view-settings" class="view">
+      <h2 class="view-title">Settings</h2>
+      <div class="settings-list">
+        <button class="menu-item" onclick="openModal('pin')">
+          <span class="menu-icon"><svg class="i"><use href="#i-pin"/></svg></span>
+          <span class="menu-text"><strong>Keypad PIN</strong><small>Change the door code</small></span>
+          <svg class="i chev"><use href="#i-chev"/></svg>
+        </button>
+        <button class="menu-item" onclick="openModal('pass')">
+          <span class="menu-icon"><svg class="i"><use href="#i-key"/></svg></span>
+          <span class="menu-text"><strong>Web password</strong><small>Change your sign-in password</small></span>
+          <svg class="i chev"><use href="#i-chev"/></svg>
+        </button>
+        <button class="menu-item" onclick="openRFIDScanner()">
+          <span class="menu-icon"><svg class="i"><use href="#i-card"/></svg></span>
+          <span class="menu-text"><strong>RFID card</strong><small>Replace the master card</small></span>
+          <svg class="i chev"><use href="#i-chev"/></svg>
+        </button>
+        <button class="menu-item" onclick="openModal('phone')">
+          <span class="menu-icon"><svg class="i"><use href="#i-phone"/></svg></span>
+          <span class="menu-text"><strong>Alert number</strong><small>Who gets SMS alerts</small></span>
+          <svg class="i chev"><use href="#i-chev"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <section id="view-logs" class="view">
+      <h2 class="view-title">Access logs</h2>
+      <div class="card">
+        <div class="log-head" aria-hidden="true"><span>Date</span><span>Time</span><span>Event</span></div>
+        <ul id="log-list" class="log-list"><li class="empty"><span>Loading...</span></li></ul>
+      </div>
+    </section>
+
+    <footer class="foot">© 2025 RFID &amp; RFID and Keypad-Based Door Lock System with OLED Display and Relay Control with IoT · Group 4</footer>
+  </div>
+</div>
+
+<!-- ============ MENU (hamburger) ============ -->
+<div id="menu-overlay" class="drawer-overlay hidden">
+  <nav id="menu" class="drawer" role="dialog" aria-modal="true" aria-label="Menu">
+    <div class="drawer-head">
+      <strong>Menu</strong>
+      <button type="button" class="icon-btn" id="menu-close" aria-label="Close menu"><svg class="i"><use href="#i-close"/></svg></button>
+    </div>
+    <a href="#home" data-view="home"><svg class="i"><use href="#i-home"/></svg>Home</a>
+    <a href="#settings" data-view="settings"><svg class="i"><use href="#i-settings"/></svg>Settings</a>
+    <a href="#logs" data-view="logs"><svg class="i"><use href="#i-list"/></svg>Logs</a>
+    <hr>
+    <button type="button" class="drawer-btn danger" id="menu-logout"><svg class="i"><use href="#i-logout"/></svg>Logout</button>
+  </nav>
+</div>
+
+<!-- ============ EDIT DIALOG ============ -->
+<div id="modal-overlay" class="overlay hidden">
+  <form class="modal" id="modal-form" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-desc" novalidate>
+    <h3 id="modal-title">Edit</h3>
+    <p id="modal-desc" class="muted"></p>
+
+    <div id="scan-anim" class="scan hidden" aria-hidden="true"></div>
+
+    <div class="fields">
+      <div class="field hidden" id="f-input">
+        <label for="modal-input" id="lbl-input">Value</label>
+        <input type="text" id="modal-input" autocomplete="off" aria-describedby="err-input">
+        <em class="field-error" id="err-input"></em>
+      </div>
+
+      <div class="field hidden" id="f-new-pin">
+        <label for="modal-new-pin">New PIN (4-8 digits)</label>
+        <div class="pw">
+          <input type="password" id="modal-new-pin" inputmode="numeric" maxlength="8" autocomplete="off" aria-describedby="err-new-pin">
+          <button type="button" class="pw-toggle" data-what="PIN" aria-label="Show PIN" aria-pressed="false"><svg class="i"><use href="#i-eye"/></svg></button>
+        </div>
+        <em class="field-error" id="err-new-pin"></em>
+      </div>
+      <div class="field hidden" id="f-confirm-pin">
+        <label for="modal-confirm-pin">Confirm PIN</label>
+        <div class="pw">
+          <input type="password" id="modal-confirm-pin" inputmode="numeric" maxlength="8" autocomplete="off" aria-describedby="err-confirm-pin">
+          <button type="button" class="pw-toggle" data-what="PIN" aria-label="Show PIN" aria-pressed="false"><svg class="i"><use href="#i-eye"/></svg></button>
+        </div>
+        <em class="field-error" id="err-confirm-pin"></em>
+      </div>
+
+      <div class="field hidden" id="f-new-pass">
+        <label for="modal-new-pass">New password</label>
+        <div class="pw">
+          <input type="password" id="modal-new-pass" maxlength="64" autocomplete="new-password" aria-describedby="err-new-pass">
+          <button type="button" class="pw-toggle" aria-label="Show password" aria-pressed="false"><svg class="i"><use href="#i-eye"/></svg></button>
+        </div>
+        <em class="field-error" id="err-new-pass"></em>
+      </div>
+      <div class="field hidden" id="f-confirm-pass">
+        <label for="modal-confirm-pass">Confirm password</label>
+        <div class="pw">
+          <input type="password" id="modal-confirm-pass" maxlength="64" autocomplete="new-password" aria-describedby="err-confirm-pass">
+          <button type="button" class="pw-toggle" aria-label="Show password" aria-pressed="false"><svg class="i"><use href="#i-eye"/></svg></button>
+        </div>
+        <em class="field-error" id="err-confirm-pass"></em>
+      </div>
+    </div>
+
+    <p id="modal-error" class="form-error hidden" role="alert"></p>
+    <div class="modal-actions">
+      <button type="button" class="btn ghost" onclick="closeModal()">Cancel</button>
+      <button type="submit" id="modal-save-btn" class="btn primary">Save</button>
+    </div>
+  </form>
+</div>
+
+<!-- ============ CONFIRM DIALOG ============ -->
+<div id="confirm-overlay" class="overlay hidden">
+  <div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title" aria-describedby="confirm-msg">
+    <h3 id="confirm-title">Are you sure?</h3>
+    <p id="confirm-msg" class="muted"></p>
+    <div class="modal-actions">
+      <button type="button" class="btn ghost" id="confirm-cancel">Cancel</button>
+      <button type="button" class="btn primary" id="confirm-ok">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<div id="toasts" class="toasts" aria-live="polite"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
