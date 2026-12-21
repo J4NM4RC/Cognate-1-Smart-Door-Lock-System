@@ -273,8 +273,3 @@ This is a hobby/learning project. Before relying on it for a real door:
 | OLED stays blank | Confirm SDA = 22, SCL = 21 and address `0x3C` |
 | No SMS | Check `SMS_TOKEN`, phone number format, and that the ESP32 is connected to Wi-Fi with internet |
 
-## License
-
-Add your license here (for example MIT) before publishing.
-#   C o g n a t e - 1 - S m a r t - D o o r - L o c k - S y s t e m  
- 
