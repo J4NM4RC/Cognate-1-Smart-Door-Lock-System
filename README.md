@@ -4,6 +4,8 @@ An ESP32-based smart door lock system featuring keypad PIN and RFID authenticati
 
 > RFID and Keypad-Based Door Lock System with OLED Display and Relay Control with IoT · Group 4
 
+![image_alt](https://github.com/J4NM4RC/Cognate-1-Smart-Door-Lock-System/blob/a2d3fa08655b93b92e9c1c0adc600133ae4665b7/Smart%20Door%20Lock%20System.png)
+
 ## Features
 
 - **Three ways in:** 4x3 keypad PIN (up to 8 digits), RFID master card (RC522), or the web dashboard.
